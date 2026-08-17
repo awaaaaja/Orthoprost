@@ -53,7 +53,7 @@ useSeo(
     <p v-else-if="!product" class="detail__status">Produk tidak ditemukan.</p>
 
     <article v-else class="detail__grid">
-      <GlassPanel class="detail__media">
+      <GlassPanel v-motion-fade class="detail__media">
         <img
           v-if="product.image_url"
           :src="product.image_url"
@@ -70,7 +70,7 @@ useSeo(
         </div>
       </GlassPanel>
 
-      <div class="detail__info">
+      <div v-motion-rise class="detail__info">
         <span v-if="category" class="detail__badge">{{ category.name }}</span>
         <h1 class="detail__name">{{ product.name }}</h1>
         <p v-if="subcategory" class="detail__sub">{{ subcategory.name }}</p>

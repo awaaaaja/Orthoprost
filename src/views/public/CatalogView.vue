@@ -97,7 +97,7 @@ function selectCategory(slug: string | null) {
     </p>
 
     <template v-else-if="groups.length > 0">
-      <section v-for="g in groups" :key="g.sub.id" class="catalog__group">
+      <section v-for="g in groups" :key="g.sub.id" v-motion-rise class="catalog__group">
         <FittingLine :label="g.sub.name" heading />
         <div class="catalog__grid">
           <ProductCard

@@ -53,7 +53,7 @@ const process = [
         </div>
       </div>
 
-      <GlassPanel class="about__photo-wrap" aria-hidden="true">
+      <GlassPanel v-motion-fade class="about__photo-wrap" aria-hidden="true">
         <figure class="about__photo">
           <img :src="ABOUT_PHOTO.src" :alt="ABOUT_PHOTO.alt" class="about__photo-img" width="1100" height="734" />
           <figcaption class="about__photo-caption">{{ ABOUT_PHOTO.caption }}</figcaption>
@@ -64,7 +64,7 @@ const process = [
     <section class="about__section" aria-labelledby="about-services-title">
       <h2 id="about-services-title" class="about__h2">Lingkup Layanan</h2>
       <div class="about__services">
-        <GlassPanel v-for="s in services" :key="s.title" class="about__service">
+        <GlassPanel v-for="s in services" :key="s.title" v-motion-rise class="about__service">
           <component :is="s.icon" :size="26" class="about__service-icon" aria-hidden="true" />
           <h3 class="about__service-title">{{ s.title }}</h3>
           <p class="about__service-text">{{ s.text }}</p>
@@ -80,7 +80,7 @@ const process = [
     <section class="about__section" aria-labelledby="about-process-title">
       <h2 id="about-process-title" class="about__h2">Alur Pengerjaan</h2>
       <div class="about__process">
-        <GlassPanel v-for="p in process" :key="p.step" class="about__process-card">
+        <GlassPanel v-for="(p, i) in process" :key="p.step" v-motion-rise :delay="(i % 3) * 0.1" class="about__process-card">
           <span class="about__process-step">{{ p.step }}</span>
           <component :is="p.icon" :size="24" class="about__process-icon" aria-hidden="true" />
           <h3 class="about__process-title">{{ p.title }}</h3>

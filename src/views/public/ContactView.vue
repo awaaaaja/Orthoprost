@@ -61,7 +61,7 @@ const channels = [
         </div>
       </div>
 
-      <GlassPanel class="contact__photo-wrap" aria-hidden="true">
+      <GlassPanel v-motion-fade class="contact__photo-wrap" aria-hidden="true">
         <figure class="contact__photo">
           <img :src="CONTACT_PHOTO.src" :alt="CONTACT_PHOTO.alt" class="contact__photo-img" width="1100" height="734" />
           <figcaption class="contact__photo-caption">{{ CONTACT_PHOTO.caption }}</figcaption>
@@ -72,8 +72,9 @@ const channels = [
     <section class="contact__channels" aria-label="Saluran kontak">
       <div class="contact__grid">
         <a
-          v-for="c in channels"
+          v-for="(c, i) in channels"
           :key="c.title"
+          v-motion-rise :delay="(i % 3) * 0.1"
           :href="c.href"
           :target="c.external ? '_blank' : undefined"
           :rel="c.external ? 'noopener noreferrer' : undefined"

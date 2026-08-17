@@ -71,7 +71,7 @@ const reasons = [
         </div>
       </div>
 
-      <GlassPanel class="home__hero-panel" aria-hidden="true">
+      <GlassPanel v-motion-fade class="home__hero-panel" aria-hidden="true">
         <figure class="home__hero-figure">
           <img
             :src="HERO_PHOTO.src"
@@ -97,8 +97,9 @@ const reasons = [
       <p v-else-if="store.error" class="home__error">{{ store.error }}</p>
       <div v-else class="home__cats-grid">
         <RouterLink
-          v-for="cat in store.categories"
+          v-for="(cat, i) in store.categories"
           :key="cat.id"
+          v-motion-rise :delay="(i % 3) * 0.1"
           :to="`/katalog?kategori=${cat.slug}`"
           class="home__cat-card"
         >
@@ -117,7 +118,13 @@ const reasons = [
     <section class="home__gallery" aria-label="Galeri pekerjaan">
       <h2 class="home__h2">Dokumentasi Pekerjaan</h2>
       <div class="home__gallery-grid">
-        <figure v-for="p in HOME_GALLERY" :key="p.src" class="home__gallery-card" :style="{ gridColumn: `span ${p.span}` }">
+        <figure
+          v-for="(p, i) in HOME_GALLERY"
+          :key="p.src"
+          v-motion-rise :delay="(i % 3) * 0.1"
+          class="home__gallery-card"
+          :style="{ gridColumn: `span ${p.span}` }"
+        >
           <img
             :src="p.src"
             :alt="p.alt"
@@ -146,7 +153,7 @@ const reasons = [
     <section class="home__why">
       <h2 class="home__h2">Kenapa Ade Orthoprost</h2>
       <div class="home__why-grid">
-        <GlassPanel v-for="r in reasons" :key="r.title" class="home__why-card">
+        <GlassPanel v-for="r in reasons" :key="r.title" v-motion-rise class="home__why-card">
           <span class="home__why-icon-wrap" aria-hidden="true">
             <component :is="r.icon" :size="24" class="home__why-icon" />
           </span>
