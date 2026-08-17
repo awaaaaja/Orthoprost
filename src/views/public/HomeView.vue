@@ -5,7 +5,7 @@ import { useCatalogStore } from '../../stores/catalog.store'
 import GlassPanel from '../../components/ui/GlassPanel.vue'
 import FittingLine from '../../components/ui/FittingLine.vue'
 import WaButton from '../../components/ui/WaButton.vue'
-import { HERO_PHOTO, HOME_GALLERY } from '../../lib/homePhotos'
+import { HERO_PHOTOS, HOME_GALLERY } from '../../lib/homePhotos'
 
 const store = useCatalogStore()
 
@@ -47,6 +47,19 @@ const reasons = [
 <template>
   <div class="home">
     <section class="home__hero">
+      <div class="home__hero-media" aria-hidden="true">
+        <img
+          v-for="(p, i) in HERO_PHOTOS"
+          :key="p"
+          :src="p"
+          alt=""
+          class="home__hero-bg"
+          :class="`home__hero-bg--${i + 1}`"
+          :fetchpriority="i === 0 ? 'high' : 'auto'"
+        />
+      </div>
+      <div class="home__hero-scrim" aria-hidden="true"></div>
+
       <div class="home__hero-copy">
         <img
           src="/logo-ade-orthoprost.png"
@@ -71,22 +84,7 @@ const reasons = [
         </div>
       </div>
 
-      <GlassPanel v-motion-fade class="home__hero-panel" aria-hidden="true">
-        <figure class="home__hero-figure">
-          <img
-            :src="HERO_PHOTO.src"
-            :alt="HERO_PHOTO.alt"
-            class="home__hero-photo"
-            width="1200"
-            height="1500"
-            fetchpriority="high"
-          />
-          <figcaption class="home__hero-caption">
-            <span class="home__hero-caption-label">FITTING LINE / PRODUK CUSTOM</span>
-            <span class="home__hero-caption-note">{{ HERO_PHOTO.caption }}</span>
-          </figcaption>
-        </figure>
-      </GlassPanel>
+      <p class="home__hero-credit">Foto ilustrasi · {{ HOME_GALLERY[0].credit.name }}</p>
     </section>
 
     <section class="home__cats" aria-label="Kategori produk">
@@ -94,7 +92,10 @@ const reasons = [
       <div v-if="store.loading" class="home__skeleton-grid">
         <div v-for="i in 4" :key="i" class="home__skeleton-card" />
       </div>
-      <p v-else-if="store.error" class="home__error">{{ store.error }}</p>
+      <p v-else-if="store.error" class="home__error">
+        {{ store.error }}
+        <button type="button" class="home__retry" @click="store.fetchAll(true)">Coba lagi</button>
+      </p>
       <div v-else class="home__cats-grid">
         <RouterLink
           v-for="(cat, i) in store.categories"
@@ -177,17 +178,105 @@ const reasons = [
 }
 
 .home__hero {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 2rem;
+  position: relative;
+  display: flex;
   align-items: center;
-  padding-bottom: 3.5rem;
+  min-height: min(640px, 92vh);
+  padding: 4rem 0 5rem;
+  overflow: hidden;
 }
 
-@media (min-width: 768px) {
-  .home__hero {
-    grid-template-columns: 3fr 2fr;
+.home__hero-media {
+  position: absolute;
+  inset: 0;
+  left: 50%;
+  right: 50%;
+  margin-left: -50vw;
+  margin-right: -50vw;
+  overflow: hidden;
+}
+
+.home__hero-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+}
+
+.home__hero-bg--1 {
+  opacity: 1;
+}
+
+.home__hero-bg--2 {
+  animation: home-xfade 18s infinite;
+}
+
+.home__hero-bg--3 {
+  animation: home-xfade 18s 6s infinite;
+}
+
+@keyframes home-xfade {
+  0%,
+  5% {
+    opacity: 0;
   }
+  33% {
+    opacity: 1;
+  }
+  38%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.home__hero-scrim {
+  position: absolute;
+  inset: 0;
+  left: 50%;
+  right: 50%;
+  margin-left: -50vw;
+  margin-right: -50vw;
+  background: linear-gradient(
+    100deg,
+    rgba(250, 250, 248, 0.95) 0%,
+    rgba(250, 250, 248, 0.82) 42%,
+    rgba(250, 250, 248, 0.42) 72%,
+    rgba(250, 250, 248, 0.18) 100%
+  );
+}
+
+@media (max-width: 767px) {
+  .home__hero-scrim {
+    background: linear-gradient(
+      180deg,
+      rgba(250, 250, 248, 0.96) 0%,
+      rgba(250, 250, 248, 0.88) 55%,
+      rgba(250, 250, 248, 0.62) 100%
+    );
+  }
+}
+
+.home__hero-copy {
+  position: relative;
+  z-index: 1;
+  max-width: 640px;
+}
+
+.home__hero-credit {
+  position: absolute;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 1;
+  margin: 0;
+  font-size: 0.7rem;
+  font-family: var(--font-mono);
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  background: rgba(250, 250, 248, 0.7);
+  padding: 0.3rem 0.6rem;
+  border-radius: var(--radius-btn);
 }
 
 .home__title {
@@ -207,7 +296,7 @@ const reasons = [
 }
 
 .home__hero-logo {
-  width: min(190px, 70%);
+  width: min(170px, 55%);
   height: auto;
   display: block;
   margin-bottom: 1.5rem;
@@ -255,50 +344,6 @@ const reasons = [
 
 .home__cta-link:hover {
   color: var(--accent-primary-hover);
-}
-
-.home__hero-panel {
-  padding: 0.75rem;
-  animation: home-fade-up 0.4s 0.2s ease both;
-}
-
-.home__hero-figure {
-  margin: 0;
-  position: relative;
-  border-radius: 16px;
-  overflow: hidden;
-  aspect-ratio: 4 / 5;
-}
-
-.home__hero-photo {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-.home__hero-caption {
-  position: absolute;
-  inset: auto 0 0 0;
-  display: flex;
-  flex-direction: column;
-  gap: 0.35rem;
-  padding: 1.75rem 1.25rem 1.25rem;
-  background: linear-gradient(to top, rgba(13, 18, 24, 0.72), transparent);
-}
-
-.home__hero-caption-label {
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.8);
-}
-
-.home__hero-caption-note {
-  color: #fff;
-  font-weight: 600;
-  font-size: 0.9375rem;
 }
 
 @keyframes home-fade-up {
@@ -427,6 +472,25 @@ const reasons = [
 
 .home__error {
   color: var(--danger);
+}
+
+.home__retry {
+  margin-left: 0.75rem;
+  padding: 0.3rem 0.9rem;
+  border: 1px solid rgba(46, 107, 79, 0.4);
+  border-radius: var(--radius-btn);
+  background: transparent;
+  color: var(--accent-primary-hover);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.home__retry:hover {
+  background: rgba(46, 107, 79, 0.08);
 }
 
 .home__gallery-grid {

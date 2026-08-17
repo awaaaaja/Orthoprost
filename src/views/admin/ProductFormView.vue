@@ -13,6 +13,7 @@ const route = useRoute()
 const router = useRouter()
 const store = useCatalogStore()
 const img = useImageUpload()
+const { uploading, upload } = img
 
 const isEdit = computed(() => route.name === 'admin-product-edit')
 const productId = String(route.params.id ?? '')
@@ -45,7 +46,7 @@ if (isEdit.value) {
   if (p) {
     form.value = {
       name: p.name,
-      subcategory_id: p.subcategory_id,
+      subcategory_id: p.subcategory_id ?? '',
       price: p.price === null ? '' : String(p.price),
       price_note: p.price_note ?? '',
       material: p.material ?? '',
@@ -85,7 +86,7 @@ async function save() {
   try {
     let image_url = previewUrl.value
     if (file.value) {
-      image_url = await img.upload(file.value, productId || 'new')
+      image_url = await upload(file.value, productId || 'new')
     }
     const payload = {
       name: form.value.name.trim(),
@@ -189,7 +190,7 @@ async function save() {
         </div>
 
         <div class="pform__actions">
-          <button class="btn" type="submit" :disabled="saving || img.uploading">
+          <button class="btn" type="submit" :disabled="saving || uploading">
             {{ saving ? 'Menyimpan…' : isEdit ? 'Simpan Perubahan' : 'Simpan Produk' }}
           </button>
           <RouterLink to="/admin/produk" class="btn btn--ghost">Batal</RouterLink>

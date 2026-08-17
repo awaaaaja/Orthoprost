@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import { useRouter } from 'vue-router'
 import { useCatalogStore } from '../../stores/catalog.store'
 import { useSeo } from '../../composables/useSeo'
 import { formatRupiah } from '../../lib/format'
@@ -11,7 +10,6 @@ import { supabase } from '../../lib/supabaseClient'
 useSeo('Kelola Produk', 'Kelola produk katalog Ade Orthoprost.')
 
 const store = useCatalogStore()
-const router = useRouter()
 const search = ref('')
 const busyId = ref('')
 const error = ref('')
@@ -26,7 +24,7 @@ const rows = computed(() => {
     .sort((a, b) => a.display_order - b.display_order)
 })
 
-const subName = (id: string) => store.subcategories.find((s) => s.id === id)?.name ?? '-'
+const subName = (id: string | null) => store.subcategories.find((s) => s.id === id)?.name ?? '-'
 
 async function toggleActive(p: { id: string; is_active: boolean }) {
   busyId.value = p.id

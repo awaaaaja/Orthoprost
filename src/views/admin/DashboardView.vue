@@ -19,9 +19,11 @@ const stats = computed(() => [
   { label: 'Kategori', value: store.categories.length },
 ])
 
-const latest = computed(() => [...store.products].sort((a, b) => b.created_at.localeCompare(a.created_at)).slice(0, 5))
+const latest = computed(() =>
+  [...store.products].sort((a, b) => (b.created_at ?? '').localeCompare(a.created_at ?? '')).slice(0, 5),
+)
 
-const subName = (id: string) => store.subcategories.find((s) => s.id === id)?.name ?? '-'
+const subName = (id: string | null) => store.subcategories.find((s) => s.id === id)?.name ?? '-'
 </script>
 
 <template>

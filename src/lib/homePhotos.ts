@@ -46,6 +46,13 @@ export const HERO_PHOTO: PlaceholderPhoto = {
   span: '7',
 }
 
+// ponytail: 3 foto bergantian di background hero, ganti dengan foto asli via panel admin
+export const HERO_PHOTOS: string[] = [
+  u('photo-1706777248191-3e6bec8d2123', 2000),
+  u('photo-1706777163227-0f0eade9e932', 2000),
+  u('photo-1581090465357-c8a1f71f0407', 2000),
+]
+
 export const HOME_GALLERY: PlaceholderPhoto[] = [
   {
     src: u('photo-1706777163227-0f0eade9e932', 1400),

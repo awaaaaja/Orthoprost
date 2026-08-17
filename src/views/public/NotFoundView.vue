@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { SearchX } from 'lucide-vue-next'
 import FittingLine from '../../components/ui/FittingLine.vue'
 </script>
 

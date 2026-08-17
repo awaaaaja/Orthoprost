@@ -96,6 +96,7 @@ function selectCategory(slug: string | null) {
     </div>
     <p v-else-if="store.error" class="catalog__status catalog__status--error">
       {{ store.error }}
+      <button type="button" class="catalog__retry" @click="store.fetchAll(true)">Coba lagi</button>
     </p>
 
     <template v-else-if="groups.length > 0">
@@ -237,6 +238,28 @@ function selectCategory(slug: string | null) {
 
 .catalog__status--error {
   color: var(--danger);
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.catalog__retry {
+  padding: 0.3rem 0.9rem;
+  border: 1px solid rgba(46, 107, 79, 0.4);
+  border-radius: var(--radius-btn);
+  background: transparent;
+  color: var(--accent-primary-hover);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.catalog__retry:hover {
+  background: rgba(46, 107, 79, 0.08);
 }
 
 .catalog__skeleton-grid {

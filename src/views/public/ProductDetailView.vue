@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, onMounted } from 'vue'
 import { useRoute } from 'vue-router'
-import { ArrowLeft, ImageIcon } from 'lucide-vue-next'
+import { ImageIcon } from 'lucide-vue-next'
 import { useCatalogStore } from '../../stores/catalog.store'
 import { categoryPhoto } from '../../lib/homePhotos'
 import { useSeo } from '../../composables/useSeo'

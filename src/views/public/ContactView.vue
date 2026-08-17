@@ -6,7 +6,6 @@ import GlassPanel from '../../components/ui/GlassPanel.vue'
 import FittingLine from '../../components/ui/FittingLine.vue'
 import WaButton from '../../components/ui/WaButton.vue'
 
-const waNumber = import.meta.env.VITE_WA_NUMBER ?? '6281374000597'
 const igHandle = import.meta.env.VITE_IG_HANDLE ?? 'adeorthoprost'
 
 const channels = [
