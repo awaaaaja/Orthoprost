@@ -235,7 +235,7 @@ useSeo(
   letter-spacing: 0.06em;
   text-transform: uppercase;
   padding: 0.25rem 0.7rem;
-  border-radius: 9999px;
+  border-radius: 4px;
 }
 
 .detail__name {

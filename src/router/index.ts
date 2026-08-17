@@ -5,6 +5,7 @@ import CatalogView from '../views/public/CatalogView.vue'
 import ProductDetailView from '../views/public/ProductDetailView.vue'
 import AboutView from '../views/public/AboutView.vue'
 import ContactView from '../views/public/ContactView.vue'
+import NotFoundView from '../views/public/NotFoundView.vue'
 import LoginView from '../views/admin/LoginView.vue'
 import DashboardView from '../views/admin/DashboardView.vue'
 import ProductListView from '../views/admin/ProductListView.vue'
@@ -73,6 +74,15 @@ const router = createRouter({
         { path: 'produk/baru', name: 'admin-product-create', component: ProductFormView },
         { path: 'produk/:id/edit', name: 'admin-product-edit', component: ProductFormView },
       ],
+    },
+    {
+      path: '/:pathMatch(.*)*',
+      name: 'not-found',
+      component: NotFoundView,
+      meta: {
+        title: 'Halaman Tidak Ditemukan',
+        description: 'Halaman yang Anda cari tidak ditemukan di Ade Orthoprost.',
+      },
     },
   ],
 })

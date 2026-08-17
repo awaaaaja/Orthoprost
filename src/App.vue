@@ -6,9 +6,10 @@ import WaButton from './components/ui/WaButton.vue'
 </script>
 
 <template>
-  <div class="app-shell">
+  <div class="app-shell grain">
+    <a href="#app-main" class="skip-link">Langsung ke konten utama</a>
     <AppHeader />
-    <main class="app-main">
+    <main id="app-main" class="app-main">
       <RouterView />
     </main>
     <AppFooter />

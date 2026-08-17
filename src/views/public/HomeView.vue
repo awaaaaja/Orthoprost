@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { onMounted } from 'vue'
-import { BadgeCheck, Ruler, ShieldCheck } from 'lucide-vue-next'
+import { Accessibility, ArrowUpRight, BadgeCheck, Bone, Footprints, Hand, PersonStanding, Ruler, ShieldCheck } from 'lucide-vue-next'
 import { useCatalogStore } from '../../stores/catalog.store'
 import GlassPanel from '../../components/ui/GlassPanel.vue'
 import FittingLine from '../../components/ui/FittingLine.vue'
@@ -12,6 +12,18 @@ const store = useCatalogStore()
 onMounted(() => {
   store.fetchAll()
 })
+
+const categoryIcons: Record<string, typeof Hand> = {
+  'upper-extremity-orthosis': Hand,
+  'lower-extremity-orthosis': Footprints,
+  'orthosis-spinal': Accessibility,
+  prosthesis: Bone,
+  'mobility-aids': PersonStanding,
+}
+
+function categoryIcon(slug: string) {
+  return categoryIcons[slug] ?? Hand
+}
 
 const reasons = [
   {
@@ -44,7 +56,7 @@ const reasons = [
           height="483"
         />
         <h1 class="home__title">
-          Presisi yang<br />Menopang Langkah<br />Anda Kembali
+          Presisi yang<br />Menopang <em>Langkah</em><br />Anda Kembali
         </h1>
         <div class="home__fitting">
           <FittingLine label="PRESISI × KENYAMANAN" />
@@ -90,8 +102,14 @@ const reasons = [
           :to="`/katalog?kategori=${cat.slug}`"
           class="home__cat-card"
         >
-          <span class="home__cat-name">{{ cat.name }}</span>
-          <span class="home__cat-count">{{ store.subcategoriesOf(cat.id).length }} jenis</span>
+          <span class="home__cat-icon" aria-hidden="true">
+            <component :is="categoryIcon(cat.slug)" :size="22" />
+          </span>
+          <span class="home__cat-body">
+            <span class="home__cat-name">{{ cat.name }}</span>
+            <span class="home__cat-count">{{ store.subcategoriesOf(cat.id).length }} jenis alat</span>
+          </span>
+          <ArrowUpRight :size="18" class="home__cat-arrow" aria-hidden="true" />
         </RouterLink>
       </div>
     </section>
@@ -129,7 +147,9 @@ const reasons = [
       <h2 class="home__h2">Kenapa Ade Orthoprost</h2>
       <div class="home__why-grid">
         <GlassPanel v-for="r in reasons" :key="r.title" class="home__why-card">
-          <component :is="r.icon" :size="28" class="home__why-icon" aria-hidden="true" />
+          <span class="home__why-icon-wrap" aria-hidden="true">
+            <component :is="r.icon" :size="24" class="home__why-icon" />
+          </span>
           <h3 class="home__why-title">{{ r.title }}</h3>
           <p class="home__why-text">{{ r.text }}</p>
         </GlassPanel>
@@ -166,10 +186,17 @@ const reasons = [
 .home__title {
   font-family: var(--font-display);
   font-size: var(--text-display-mobile);
-  font-weight: 500;
-  line-height: 1.05;
+  font-weight: 400;
+  line-height: 1.02;
+  letter-spacing: -0.015em;
   margin: 0 0 1.5rem;
+  text-wrap: balance;
   animation: home-fade-up 0.4s ease both;
+}
+
+.home__title em {
+  font-style: italic;
+  color: var(--accent-primary);
 }
 
 .home__hero-logo {
@@ -298,17 +325,15 @@ const reasons = [
 
 .home__cat-card {
   display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-  padding: 1.5rem;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.25rem 1.5rem;
   background: var(--glass-fill);
   border: 1px solid var(--glass-border);
-  border-radius: 20px;
+  border-radius: var(--radius-card);
   backdrop-filter: blur(18px) saturate(140%);
   -webkit-backdrop-filter: blur(18px) saturate(140%);
-  box-shadow:
-    0 8px 24px rgba(95, 168, 211, 0.15),
-    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  box-shadow: var(--shadow-card), inset 0 1px 0 rgba(255, 255, 255, 0.9);
   text-decoration: none;
   color: inherit;
   transition: background 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
@@ -316,13 +341,38 @@ const reasons = [
 
 .home__cat-card:hover {
   background: var(--glass-fill-hover);
-  border-color: rgba(95, 168, 211, 0.45);
+  border-color: rgba(46, 107, 79, 0.35);
   transform: translateY(-2px);
+}
+
+.home__cat-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  flex-shrink: 0;
+  border-radius: var(--radius-inner);
+  background: var(--accent-soft);
+  color: var(--accent-primary);
+  transition: background 0.25s ease;
+}
+
+.home__cat-card:hover .home__cat-icon {
+  background: var(--accent-soft-strong);
+}
+
+.home__cat-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  min-width: 0;
 }
 
 .home__cat-name {
   font-weight: 600;
-  font-size: 1.0625rem;
+  font-size: 1rem;
+  line-height: 1.35;
 }
 
 .home__cat-count {
@@ -331,6 +381,18 @@ const reasons = [
   font-size: 0.75rem;
   text-transform: uppercase;
   letter-spacing: 0.06em;
+}
+
+.home__cat-arrow {
+  margin-left: auto;
+  flex-shrink: 0;
+  color: var(--text-muted);
+  transition: color 0.25s ease, transform 0.25s ease;
+}
+
+.home__cat-card:hover .home__cat-arrow {
+  color: var(--accent-primary);
+  transform: translate(2px, -2px);
 }
 
 .home__skeleton-grid {
@@ -468,15 +530,28 @@ const reasons = [
 
 .home__why-card {
   padding: 1.75rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.85rem;
+}
+
+.home__why-icon-wrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: var(--radius-inner);
+  background: var(--accent-soft);
 }
 
 .home__why-icon {
   color: var(--accent-primary);
-  margin-bottom: 1rem;
 }
 
 .home__why-title {
-  margin: 0 0 0.5rem;
+  margin: 0;
   font-size: var(--text-h3);
   font-weight: 600;
 }

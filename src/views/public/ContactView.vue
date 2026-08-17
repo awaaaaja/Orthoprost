@@ -224,7 +224,7 @@ const channels = [
   backdrop-filter: blur(18px) saturate(140%);
   -webkit-backdrop-filter: blur(18px) saturate(140%);
   box-shadow:
-    0 8px 24px rgba(95, 168, 211, 0.15),
+    0 8px 24px rgba(46, 107, 79, 0.15),
     inset 0 1px 0 rgba(255, 255, 255, 0.9);
   text-decoration: none;
   color: inherit;
@@ -233,7 +233,7 @@ const channels = [
 
 .contact__card:hover {
   background: var(--glass-fill-hover);
-  border-color: rgba(95, 168, 211, 0.45);
+  border-color: rgba(46, 107, 79, 0.45);
   transform: translateY(-2px);
 }
 

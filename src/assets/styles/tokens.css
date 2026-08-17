@@ -1,43 +1,49 @@
-/* tokens.css — Design tokens Ade Orthoprost (palette v2 silver: ade_orthoprost_palette_v2_silver.html) */
-@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+/* tokens.css — Design tokens Ade Orthoprost (redesign: editorial klinis, aksen hijau brand) */
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Schibsted+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
 
 :root {
-  /* == Latar (palette v2) == */
-  --bg-base: #F4F6F8;        /* Bg base (putih) */
-  --bg-deep: #E2E7EC;        /* Bg deep (perak) */
-  --bg-silver-deep: #C7D0D9; /* Silver deep */
-  --bg-mid: #DDE8F0;         /* gradient stop biru muda */
-  --bg-end: #E2EFE5;         /* gradient stop hijau muda */
+  /* == Latar (cool silver, satu keluarga abu dingin) == */
+  --bg-base: #F3F5F7;
+  --bg-deep: #E4E9ED;
+  --bg-silver-deep: #C9D2DA;
+  --bg-mid: #E3EAF0;
+  --bg-end: #E4EDE8;
 
-  /* == Panel kaca (light glassmorphism, contoh palette) == */
-  --glass-fill: rgba(255, 255, 255, 0.55);
-  --glass-fill-hover: rgba(255, 255, 255, 0.7);
-  --glass-border: rgba(255, 255, 255, 0.9);
+  /* == Panel (hairline, blur ringan) == */
+  --glass-fill: rgba(255, 255, 255, 0.66);
+  --glass-fill-hover: rgba(255, 255, 255, 0.85);
+  --glass-border: rgba(28, 41, 51, 0.09);
+  --shadow-card: 0 1px 2px rgba(28, 41, 51, 0.05), 0 12px 32px rgba(28, 41, 51, 0.06);
+  --shadow-raised: 0 2px 4px rgba(28, 41, 51, 0.06), 0 20px 48px rgba(28, 41, 51, 0.1);
+  --radius-card: 16px;
+  --radius-inner: 10px;
+  --radius-btn: 8px;
 
-  /* == Aksen == */
-  --accent-primary: #5FA8D3;        /* Biru — border/hover, CTA, link aktif */
-  --accent-primary-hover: #4C94C4;  /* ponytail: derivasi hover (gelap) — palette tidak mendefinisikan hover button */
-  --accent-secondary: #A9D4EF;      /* Biru muda — badge, status */
-  --accent-green-light: #A8DFC0;    /* Hijau muda */
-  --accent-gold: #D4AF6A;           /* Emas */
-  --accent-gold-dark: #B8892E;      /* Emas gelap — teks harga di atas emas */
+  /* == Aksen tunggal: hijau brand (desaturasi <80%) == */
+  --accent-primary: #2E6B4F;
+  --accent-primary-hover: #245641;
+  --accent-soft: #E2EDE6;
+  --accent-soft-strong: #CFE2D5;
 
-  /* == Teks di atas latar terang == */
-  --text-primary: #1F2933;
-  --text-secondary: #5B6B79;
-  --text-muted: #8B99A6;
+  /* == Data color: harga (bukan aksen interaktif) == */
+  --accent-gold-dark: #8A6A2F;
 
-  --danger: #E0725A;
-  --success: #5FBF8F;               /* Hijau — status aktif */
+  /* == Teks (cool gray family konsisten) == */
+  --text-primary: #18232B;
+  --text-secondary: #4E5F6B;
+  --text-muted: #84949F;
 
-  /* == Tipografi (DESIGN.md §2) == */
+  --danger: #B4553F;
+  --success: #4E8F6C;
+
+  /* == Tipografi == */
   --font-display: 'Instrument Serif', Georgia, serif;
-  --font-body: 'Manrope', system-ui, sans-serif;
+  --font-body: 'Schibsted Grotesk', system-ui, sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
 
-  --text-display-mobile: 3.5rem;
-  --text-display-desktop: 4rem;
-  --text-h2: 2rem;
+  --text-display-mobile: 3.75rem;
+  --text-display-desktop: 5rem;
+  --text-h2: 2.125rem;
   --text-h3: 1.25rem;
   --text-body: 1rem;
   --text-caption: 0.8125rem;

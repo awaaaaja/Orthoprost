@@ -192,7 +192,7 @@ function selectCategory(slug: string | null) {
 }
 
 .catalog__search:focus-within {
-  border-color: rgba(95, 168, 211, 0.6);
+  border-color: rgba(46, 107, 79, 0.6);
 }
 
 .catalog__search-icon {

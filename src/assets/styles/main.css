@@ -1,23 +1,73 @@
 @import 'tailwindcss';
 @import './tokens.css';
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   font-family: var(--font-body);
   color: var(--text-primary);
   background: linear-gradient(135deg, var(--bg-base) 0%, var(--bg-mid) 45%, var(--bg-end) 100%);
   background-attachment: fixed;
+  line-height: 1.6;
 }
 
-/* == Glass Panel (light glassmorphism — contoh palette v2) == */
+::selection {
+  background: var(--accent-soft-strong);
+  color: var(--text-primary);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+}
+
+/* == Grain overlay halus — pecah flat digital (pointer-events: none) == */
+.grain::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.35;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0.1 0 0 0 0 0.16 0 0 0 0 0.2 0 0 0 0.04 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* == Skip link (aksesibilitas) == */
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 100;
+  padding: 0.6rem 1.1rem;
+  background: var(--text-primary);
+  color: #fff;
+  border-radius: var(--radius-btn);
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+  transform: translateY(-300%);
+  transition: transform 0.2s ease;
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+/* == Angka tabular di data harga/jumlah == */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* == Glass Panel (hairline, blur ringan, shadow netral) == */
 .glass-panel {
   background: var(--glass-fill);
   border: 1px solid var(--glass-border);
-  border-radius: 20px;
-  backdrop-filter: blur(18px) saturate(140%);
-  -webkit-backdrop-filter: blur(18px) saturate(140%);
-  box-shadow:
-    0 8px 24px rgba(95, 168, 211, 0.15),
-    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  border-radius: var(--radius-card);
+  backdrop-filter: blur(14px) saturate(120%);
+  -webkit-backdrop-filter: blur(14px) saturate(120%);
+  box-shadow: var(--shadow-card), inset 0 1px 0 rgba(255, 255, 255, 0.85);
 }
 
 .glass-panel--interactive {
@@ -26,11 +76,11 @@ body {
 
 .glass-panel--interactive:hover {
   background: var(--glass-fill-hover);
-  border-color: rgba(95, 168, 211, 0.45);
+  border-color: rgba(46, 107, 79, 0.35);
   transform: translateY(-2px);
 }
 
-/* == Fitting Line (DESIGN.md §4) == */
+/* == Fitting Line == */
 .fitting-line {
   display: flex;
   align-items: center;
@@ -62,29 +112,34 @@ body {
   margin: 0;
 }
 
-/* == Tombol WhatsApp == */
+/* == Tombol WhatsApp (persegi, label mono) == */
 .wa-button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.5rem;
+  gap: 0.55rem;
   background: var(--accent-primary);
   color: #fff;
-  font-family: var(--font-body);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
   font-weight: 600;
-  border-radius: 9999px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border-radius: var(--radius-btn);
   border: none;
   cursor: pointer;
   text-decoration: none;
-  transition: background 0.25s ease, transform 0.15s ease;
+  transition: background 0.25s ease, transform 0.15s ease, box-shadow 0.25s ease;
+  box-shadow: 0 2px 8px rgba(46, 107, 79, 0.25);
 }
 
 .wa-button:hover {
   background: var(--accent-primary-hover);
+  box-shadow: 0 4px 14px rgba(46, 107, 79, 0.32);
 }
 
 .wa-button:active {
-  transform: scale(0.98);
+  transform: scale(0.97);
 }
 
 .wa-button--floating {
@@ -94,7 +149,8 @@ body {
   z-index: 50;
   width: 3.5rem;
   height: 3.5rem;
-  box-shadow: 0 8px 24px rgba(95, 168, 211, 0.3);
+  border-radius: 9999px;
+  box-shadow: 0 8px 24px rgba(46, 107, 79, 0.35);
 }
 
 .wa-button--floating::after {
@@ -107,17 +163,17 @@ body {
 
 @keyframes wa-pulse {
   0% {
-    box-shadow: 0 0 0 0 rgba(95, 168, 211, 0.45);
+    box-shadow: 0 0 0 0 rgba(46, 107, 79, 0.4);
   }
   70% {
-    box-shadow: 0 0 0 16px rgba(95, 168, 211, 0);
+    box-shadow: 0 0 0 16px rgba(46, 107, 79, 0);
   }
   100% {
-    box-shadow: 0 0 0 0 rgba(95, 168, 211, 0);
+    box-shadow: 0 0 0 0 rgba(46, 107, 79, 0);
   }
 }
 
-/* == Hormati prefers-reduced-motion (DESIGN.md §7) == */
+/* == Hormati prefers-reduced-motion == */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

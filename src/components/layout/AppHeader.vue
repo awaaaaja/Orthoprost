@@ -123,6 +123,16 @@ const links = [
 
 .app-header__link.router-link-active {
   color: var(--accent-primary);
+  font-weight: 600;
+}
+
+.app-header__link.router-link-active::after {
+  content: '';
+  display: block;
+  height: 2px;
+  margin: 0.25rem auto 0;
+  width: 1.25rem;
+  background: var(--accent-primary);
 }
 
 @media (max-width: 767px) {
