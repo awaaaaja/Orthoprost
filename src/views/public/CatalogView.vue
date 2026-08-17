@@ -91,7 +91,9 @@ function selectCategory(slug: string | null) {
       />
     </label>
 
-    <div v-if="store.loading" class="catalog__status">Memuat katalog…</div>
+    <div v-if="store.loading" class="catalog__skeleton-grid" aria-hidden="true">
+      <div v-for="i in 6" :key="i" class="catalog__skeleton-card" />
+    </div>
     <p v-else-if="store.error" class="catalog__status catalog__status--error">
       {{ store.error }}
     </p>
@@ -235,6 +237,32 @@ function selectCategory(slug: string | null) {
 
 .catalog__status--error {
   color: var(--danger);
+}
+
+.catalog__skeleton-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 1.25rem;
+  margin-top: 2.5rem;
+}
+
+.catalog__skeleton-card {
+  height: 17rem;
+  border-radius: var(--radius-card);
+  background: linear-gradient(
+    110deg,
+    var(--glass-fill) 30%,
+    rgba(255, 255, 255, 0.85) 45%,
+    var(--glass-fill) 60%
+  );
+  background-size: 200% 100%;
+  animation: catalog-shimmer 1.4s ease-in-out infinite;
+}
+
+@keyframes catalog-shimmer {
+  to {
+    background-position: -200% 0;
+  }
 }
 
 .catalog__empty {
