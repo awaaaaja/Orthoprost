@@ -143,7 +143,7 @@ const links = [
 
 .app-header__link:hover {
   color: var(--text-primary);
-  background: var(--glass-fill-hover);
+  background: rgba(28, 41, 51, 0.06);
 }
 
 .app-header__link.router-link-active {

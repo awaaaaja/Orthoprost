@@ -185,7 +185,6 @@ const reasons = [
   min-height: min(640px, 92vh);
   padding: 7rem 0 5rem;
   margin-top: -5rem;
-  overflow: hidden;
 }
 
 .home__hero-media {
@@ -193,8 +192,8 @@ const reasons = [
   inset: 0;
   left: 50%;
   right: 50%;
-  margin-left: -50vw;
-  margin-right: -50vw;
+  margin-left: calc(-50vw - 200px);
+  margin-right: calc(-50vw - 200px);
   overflow: hidden;
 }
 
@@ -238,8 +237,8 @@ const reasons = [
   inset: 0;
   left: 50%;
   right: 50%;
-  margin-left: -50vw;
-  margin-right: -50vw;
+  margin-left: calc(-50vw - 200px);
+  margin-right: calc(-50vw - 200px);
   background: linear-gradient(
     100deg,
     rgba(250, 250, 248, 0.95) 0%,
@@ -265,8 +264,8 @@ const reasons = [
   inset: auto 0 0 0;
   left: 50%;
   right: 50%;
-  margin-left: -50vw;
-  margin-right: -50vw;
+  margin-left: calc(-50vw - 200px);
+  margin-right: calc(-50vw - 200px);
   height: 12rem;
   background: linear-gradient(to bottom, rgba(243, 245, 247, 0) 0%, rgba(243, 245, 247, 0.9) 55%, #f3f5f7 100%);
   pointer-events: none;
