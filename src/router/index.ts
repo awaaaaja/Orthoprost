@@ -1,15 +1,20 @@
 import { createRouter, createWebHistory } from 'vue-router'
+import { h } from 'vue'
+import { RouterView } from 'vue-router'
 import { applySeo } from '../composables/useSeo'
+import { useAuthStore } from '../stores/auth.store'
 import HomeView from '../views/public/HomeView.vue'
 import CatalogView from '../views/public/CatalogView.vue'
 import ProductDetailView from '../views/public/ProductDetailView.vue'
 import AboutView from '../views/public/AboutView.vue'
 import ContactView from '../views/public/ContactView.vue'
 import NotFoundView from '../views/public/NotFoundView.vue'
-import LoginView from '../views/admin/LoginView.vue'
-import DashboardView from '../views/admin/DashboardView.vue'
-import ProductListView from '../views/admin/ProductListView.vue'
-import ProductFormView from '../views/admin/ProductFormView.vue'
+
+const AdminLogin = () => import('../views/admin/LoginView.vue')
+const AdminDashboard = () => import('../views/admin/DashboardView.vue')
+const AdminProducts = () => import('../views/admin/ProductListView.vue')
+const AdminProductForm = () => import('../views/admin/ProductFormView.vue')
+const AdminSettings = () => import('../views/admin/SettingsView.vue')
 
 const router = createRouter({
   history: createWebHistory(),
@@ -65,14 +70,15 @@ const router = createRouter({
     },
     {
       path: '/admin',
-      component: { template: '<RouterView />' },
-      meta: { robots: 'noindex' },
+      component: { render: () => h(RouterView) },
+      meta: { robots: 'noindex', requiresAuth: true },
       children: [
-        { path: 'login', name: 'admin-login', component: LoginView },
-        { path: 'dashboard', name: 'admin-dashboard', component: DashboardView },
-        { path: 'produk', name: 'admin-products', component: ProductListView },
-        { path: 'produk/baru', name: 'admin-product-create', component: ProductFormView },
-        { path: 'produk/:id/edit', name: 'admin-product-edit', component: ProductFormView },
+        { path: 'login', name: 'admin-login', component: AdminLogin, meta: { requiresAuth: false } },
+        { path: 'dashboard', name: 'admin-dashboard', component: AdminDashboard },
+        { path: 'produk', name: 'admin-products', component: AdminProducts },
+        { path: 'produk/baru', name: 'admin-product-create', component: AdminProductForm },
+        { path: 'produk/:id/edit', name: 'admin-product-edit', component: AdminProductForm },
+        { path: 'pengaturan', name: 'admin-settings', component: AdminSettings },
       ],
     },
     {
@@ -85,6 +91,19 @@ const router = createRouter({
       },
     },
   ],
+})
+
+router.beforeEach(async (to) => {
+  const auth = useAuthStore()
+  if (!auth.ready) await auth.fetchSession()
+  if (to.meta.requiresAuth === false) {
+    if (auth.user && to.name === 'admin-login') return { name: 'admin-dashboard' }
+    return true
+  }
+  if (to.matched.some((r) => r.meta.requiresAuth) && !auth.user) {
+    return { name: 'admin-login' }
+  }
+  return true
 })
 
 router.afterEach((to) => {

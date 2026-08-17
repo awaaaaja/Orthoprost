@@ -173,6 +173,126 @@ body {
   }
 }
 
+/* == Form admin (field, input, tombol, alert) == */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.field label {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.input {
+  width: 100%;
+  padding: 0.6rem 0.8rem;
+  background: rgba(255, 255, 255, 0.75);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-btn);
+  font-family: inherit;
+  font-size: 0.9375rem;
+  color: var(--text-primary);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 0 3px rgba(46, 107, 79, 0.15);
+}
+
+textarea.input {
+  resize: vertical;
+  min-height: 7rem;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1.2rem;
+  background: var(--accent-primary);
+  color: #fff;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: 1px solid transparent;
+  border-radius: var(--radius-btn);
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.15s ease, opacity 0.2s ease;
+}
+
+.btn:hover {
+  background: var(--accent-primary-hover);
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.btn--ghost {
+  background: transparent;
+  color: var(--text-secondary);
+  border-color: var(--glass-border);
+}
+
+.btn--ghost:hover {
+  background: var(--glass-fill-hover);
+  color: var(--text-primary);
+}
+
+.btn--danger {
+  background: transparent;
+  color: #b3423f;
+  border-color: rgba(179, 66, 63, 0.4);
+}
+
+.btn--danger:hover {
+  background: rgba(179, 66, 63, 0.08);
+}
+
+.btn--sm {
+  padding: 0.35rem 0.8rem;
+  font-size: 0.75rem;
+}
+
+.alert {
+  padding: 0.7rem 1rem;
+  border-radius: var(--radius-btn);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.alert--error {
+  background: rgba(179, 66, 63, 0.1);
+  border: 1px solid rgba(179, 66, 63, 0.35);
+  color: #8f2f2c;
+}
+
+.alert--success {
+  background: rgba(46, 107, 79, 0.1);
+  border: 1px solid rgba(46, 107, 79, 0.35);
+  color: var(--accent-primary-hover);
+}
+
+.alert--info {
+  background: rgba(95, 130, 116, 0.08);
+  border: 1px solid var(--glass-border);
+  color: var(--text-secondary);
+}
+
 /* == Hormati prefers-reduced-motion == */
 @media (prefers-reduced-motion: reduce) {
   *,
