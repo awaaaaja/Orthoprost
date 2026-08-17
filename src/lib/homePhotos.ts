@@ -18,6 +18,15 @@ export const ABOUT_PHOTO: PlaceholderPhoto = {
   span: '5',
 }
 
+// ponytail: foto spesialis masih placeholder, ganti dengan foto asli Ade Saputra
+export const SPECIALIST_PHOTO: PlaceholderPhoto = {
+  src: u('photo-1581090465357-c8a1f71f0407', 900),
+  alt: 'Spesialis ortotik prostetik melakukan penyesuaian alat bantu pada pasien',
+  caption: 'Foto ilustrasi, akan diganti foto asli',
+  credit: { name: 'ThisisEngineering', url: 'https://unsplash.com/@thisisengineering' },
+  span: '5',
+}
+
 export const CONTACT_PHOTO: PlaceholderPhoto = {
   src: u('photo-1649751361457-01d3a696c7e6', 1100),
   alt: 'Dokter memeriksa kaki pasien saat sesi konsultasi',

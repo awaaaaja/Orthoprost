@@ -1,8 +1,25 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
+import { useRoute } from 'vue-router'
 import { Menu, X } from 'lucide-vue-next'
 
 const open = ref(false)
+const scrolled = ref(false)
+const route = useRoute()
+
+function onScroll() {
+  scrolled.value = window.scrollY > 24
+}
+
+onMounted(() => {
+  onScroll()
+  window.addEventListener('scroll', onScroll, { passive: true })
+})
+
+onBeforeUnmount(() => window.removeEventListener('scroll', onScroll))
+
+// transparan saat di home dan belum scroll, agar foto hero full ke sudut halaman
+const transparent = computed(() => route.name === 'home' && !scrolled.value)
 
 const links = [
   { to: '/katalog', label: 'Katalog' },
@@ -12,7 +29,7 @@ const links = [
 </script>
 
 <template>
-  <header class="app-header">
+  <header class="app-header" :class="{ 'app-header--transparent': transparent }">
     <nav class="app-header__inner">
       <RouterLink to="/" class="app-header__logo" @click="open = false">
         <img
@@ -53,6 +70,14 @@ const links = [
   border-bottom: 1px solid var(--glass-border);
   backdrop-filter: blur(18px) saturate(140%);
   -webkit-backdrop-filter: blur(18px) saturate(140%);
+  transition: background 0.3s ease, border-color 0.3s ease, backdrop-filter 0.3s ease;
+}
+
+.app-header--transparent {
+  background: transparent;
+  border-bottom-color: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
 }
 
 .app-header__inner {

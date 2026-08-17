@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { BadgeCheck, ClipboardList, Compass, Hand, MapPin, MessageCircle, Ruler, Shirt, Stethoscope } from 'lucide-vue-next'
-import { ABOUT_PHOTO } from '../../lib/homePhotos'
+import { ABOUT_PHOTO, SPECIALIST_PHOTO } from '../../lib/homePhotos'
 import GlassPanel from '../../components/ui/GlassPanel.vue'
 import FittingLine from '../../components/ui/FittingLine.vue'
 import WaButton from '../../components/ui/WaButton.vue'
@@ -58,6 +58,41 @@ const process = [
           <img :src="ABOUT_PHOTO.src" :alt="ABOUT_PHOTO.alt" class="about__photo-img" width="1100" height="734" />
           <figcaption class="about__photo-caption">{{ ABOUT_PHOTO.caption }}</figcaption>
         </figure>
+      </GlassPanel>
+    </section>
+
+    <section class="about__section" aria-labelledby="about-specialist-title">
+      <h2 id="about-specialist-title" class="about__h2">Pengenalan Spesialis</h2>
+      <GlassPanel v-motion-rise class="about__specialist">
+        <div class="about__specialist-photo">
+          <img
+            :src="SPECIALIST_PHOTO.src"
+            :alt="SPECIALIST_PHOTO.alt"
+            class="about__specialist-img"
+            width="900"
+            height="600"
+            loading="lazy"
+          />
+          <span class="about__specialist-caption">{{ SPECIALIST_PHOTO.caption }}</span>
+        </div>
+        <div class="about__specialist-body">
+          <p class="about__specialist-role">SPESIALIS ORTOTIK PROSTETIK</p>
+          <h3 class="about__specialist-name">Ade Saputra, Amd. OP</h3>
+          <p class="about__specialist-text">
+            Ade Orthoprost dikelola langsung oleh Ade Saputra, Amd. OP, spesialis ortotik
+            prostetik dengan latar belakang medis. Setiap alat bantu dibuat berdasarkan
+            pengukuran dan evaluasi langsung terhadap kondisi pasien, bukan produk jadi
+            generik.
+          </p>
+          <p class="about__specialist-text">
+            Pelayanan mencakup rehabilitasi medis, tumbuh kembang anak, serta pendampingan
+            pasien stroke dan cerebral palsy. Konsultasi awal dapat dilakukan melalui WhatsApp
+            sebelum jadwal pengukuran.
+          </p>
+          <div class="about__specialist-cta">
+            <WaButton variant="inline" product-name="konsultasi dengan spesialis" />
+          </div>
+        </div>
       </GlassPanel>
     </section>
 
@@ -286,6 +321,87 @@ const process = [
   padding: 0 0.5rem;
   font-size: 0.8125rem;
   color: var(--text-muted);
+}
+
+.about__specialist {
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+  gap: 1.75rem;
+  padding: 1.25rem;
+  align-items: center;
+}
+
+@media (max-width: 760px) {
+  .about__specialist {
+    grid-template-columns: 1fr;
+  }
+}
+
+.about__specialist-photo {
+  position: relative;
+  border-radius: calc(var(--radius-card) - 0.5rem);
+  overflow: hidden;
+}
+
+.about__specialist-img {
+  width: 100%;
+  height: 100%;
+  min-height: 260px;
+  object-fit: cover;
+  display: block;
+}
+
+.about__specialist-caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 1.5rem 1rem 0.85rem;
+  font-size: 0.75rem;
+  font-family: var(--font-mono);
+  letter-spacing: 0.05em;
+  color: rgba(255, 255, 255, 0.9);
+  background: linear-gradient(to top, rgba(13, 18, 24, 0.7), transparent);
+}
+
+.about__specialist-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  padding: 0.5rem 0.75rem 0.5rem 0;
+}
+
+@media (max-width: 760px) {
+  .about__specialist-body {
+    padding: 0 0.25rem 0.5rem;
+  }
+}
+
+.about__specialist-role {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-primary);
+}
+
+.about__specialist-name {
+  font-family: var(--font-display);
+  font-size: var(--text-h2);
+  font-weight: 500;
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+.about__specialist-text {
+  margin: 0;
+  color: var(--text-secondary);
+  line-height: 1.65;
+}
+
+.about__specialist-cta {
+  margin-top: 0.5rem;
 }
 
 .about__h2 {
