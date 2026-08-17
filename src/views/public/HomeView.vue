@@ -59,6 +59,7 @@ const reasons = [
         />
       </div>
       <div class="home__hero-scrim" aria-hidden="true"></div>
+      <div class="home__hero-blend" aria-hidden="true"></div>
 
       <div class="home__hero-copy">
         <img
@@ -174,7 +175,7 @@ const reasons = [
 .home {
   max-width: 1280px;
   margin: 0 auto;
-  padding: 3rem 1.25rem 0;
+  padding: 0 1.25rem 0;
 }
 
 .home__hero {
@@ -256,6 +257,18 @@ const reasons = [
       rgba(250, 250, 248, 0.62) 100%
     );
   }
+}
+
+.home__hero-blend {
+  position: absolute;
+  inset: auto 0 0 0;
+  left: 50%;
+  right: 50%;
+  margin-left: -50vw;
+  margin-right: -50vw;
+  height: 10rem;
+  background: linear-gradient(to bottom, rgba(243, 245, 247, 0) 0%, rgba(243, 245, 247, 0.92) 60%, #f3f5f7 100%);
+  pointer-events: none;
 }
 
 .home__hero-copy {

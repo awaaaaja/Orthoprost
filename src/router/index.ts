@@ -18,6 +18,10 @@ const AdminSettings = () => import('../views/admin/SettingsView.vue')
 
 const router = createRouter({
   history: createWebHistory(),
+  scrollBehavior(_to, _from, savedPosition) {
+    // ponytail: back/forward pulihkan posisi scroll, navigasi biasa ke atas
+    return savedPosition ?? { top: 0 }
+  },
   routes: [
     {
       path: '/',

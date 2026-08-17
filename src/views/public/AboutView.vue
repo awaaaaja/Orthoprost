@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { BadgeCheck, ClipboardList, Compass, Hand, MessageCircle, Ruler, Shirt, Stethoscope } from 'lucide-vue-next'
+import { BadgeCheck, ClipboardList, Compass, Hand, MapPin, MessageCircle, Ruler, Shirt, Stethoscope } from 'lucide-vue-next'
 import { ABOUT_PHOTO } from '../../lib/homePhotos'
 import GlassPanel from '../../components/ui/GlassPanel.vue'
 import FittingLine from '../../components/ui/FittingLine.vue'
@@ -87,6 +87,37 @@ const process = [
           <p class="about__process-text">{{ p.text }}</p>
         </GlassPanel>
       </div>
+    </section>
+
+    <section class="about__section" aria-labelledby="about-map-title">
+      <h2 id="about-map-title" class="about__h2">Lokasi Kami</h2>
+      <GlassPanel v-motion-rise class="about__map-panel">
+        <iframe
+          class="about__map-frame"
+          src="https://maps.google.com/maps?q=Padang%2C%20Sumatera%20Barat&z=13&output=embed"
+          title="Peta lokasi Ade Orthoprost di Padang, Sumatera Barat"
+          loading="lazy"
+          allowfullscreen
+          referrerpolicy="no-referrer-when-downgrade"
+        ></iframe>
+        <div class="about__map-meta">
+          <p class="about__map-address">
+            <MapPin :size="16" aria-hidden="true" />
+            Padang, Sumatera Barat
+          </p>
+          <a
+            class="about__map-link"
+            href="https://www.google.com/maps/search/?api=1&query=Padang%2C%20Sumatera%20Barat"
+            target="_blank"
+            rel="noopener"
+          >
+            Buka di Google Maps
+          </a>
+        </div>
+        <p class="about__map-note">
+          Alamat lengkap dapat dikonfirmasi melalui WhatsApp sebelum berkunjung.
+        </p>
+      </GlassPanel>
     </section>
 
     <section class="about__section" aria-labelledby="about-cta-title">
@@ -197,6 +228,64 @@ const process = [
 
 .about__section {
   padding: 0 0 3.5rem;
+}
+
+.about__map-panel {
+  padding: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.about__map-frame {
+  width: 100%;
+  height: 100%;
+  min-height: 300px;
+  border: 0;
+  border-radius: calc(var(--radius-card) - 0.5rem);
+  display: block;
+}
+
+.about__map-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding: 0 0.5rem;
+}
+
+.about__map-address {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.about__map-address svg {
+  color: var(--accent-primary);
+}
+
+.about__map-link {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--accent-primary-hover);
+  text-decoration: none;
+}
+
+.about__map-link:hover {
+  text-decoration: underline;
+}
+
+.about__map-note {
+  margin: 0;
+  padding: 0 0.5rem;
+  font-size: 0.8125rem;
+  color: var(--text-muted);
 }
 
 .about__h2 {
