@@ -3,9 +3,12 @@ import { computed, onMounted } from 'vue'
 import { useRoute } from 'vue-router'
 import { ArrowLeft, ImageIcon } from 'lucide-vue-next'
 import { useCatalogStore } from '../../stores/catalog.store'
+import { categoryPhoto } from '../../lib/homePhotos'
+import { useSeo } from '../../composables/useSeo'
 import GlassPanel from '../../components/ui/GlassPanel.vue'
 import WaButton from '../../components/ui/WaButton.vue'
 import FittingLine from '../../components/ui/FittingLine.vue'
+import ProductCard from '../../components/catalog/ProductCard.vue'
 import { formatRupiah } from '../../lib/format'
 
 const store = useCatalogStore()
@@ -16,19 +19,40 @@ onMounted(() => store.fetchAll())
 const product = computed(() => store.productById(String(route.params.id)))
 const subcategory = computed(() => (product.value ? store.subcategoryOf(product.value) : undefined))
 const category = computed(() => (product.value ? store.categoryOf(product.value) : undefined))
+const fallback = computed(() => categoryPhoto(category.value?.slug))
+
+const related = computed(() => {
+  if (!product.value || !subcategory.value) return []
+  return store.products
+    .filter((p) => p.subcategory_id === subcategory.value!.id && p.id !== product.value!.id)
+    .slice(0, 4)
+})
+
+useSeo(
+  computed(() => (product.value ? `${product.value.name} | Harga dan Spesifikasi` : 'Detail Produk')),
+  computed(() =>
+    product.value
+      ? `${product.value.name} dengan bahan ${product.value.material ?? 'custom'}, harga ${formatRupiah(product.value.price, product.value.price_note)}. Konsultasi dan pemesanan via WhatsApp Ade Orthoprost.`
+      : 'Detail alat bantu ortopedi dan prostetik: harga, bahan, dan cara pemesanan.',
+  ),
+)
 </script>
 
 <template>
   <div class="detail">
-    <RouterLink to="/katalog" class="detail__back">
-      <ArrowLeft :size="16" aria-hidden="true" /> Kembali ke katalog
-    </RouterLink>
+    <nav class="detail__breadcrumb" aria-label="Breadcrumb">
+      <ol>
+        <li><RouterLink to="/">Beranda</RouterLink></li>
+        <li><RouterLink to="/katalog">Katalog</RouterLink></li>
+        <li v-if="subcategory" aria-current="page">{{ subcategory.name }}</li>
+      </ol>
+    </nav>
 
     <div v-if="store.loading" class="detail__status">Memuat produk…</div>
     <p v-else-if="store.error" class="detail__status detail__status--error">{{ store.error }}</p>
     <p v-else-if="!product" class="detail__status">Produk tidak ditemukan.</p>
 
-    <div v-else class="detail__grid">
+    <article v-else class="detail__grid">
       <GlassPanel class="detail__media">
         <img
           v-if="product.image_url"
@@ -36,6 +60,10 @@ const category = computed(() => (product.value ? store.categoryOf(product.value)
           :alt="product.name"
           class="detail__img"
         />
+        <figure v-else-if="fallback" class="detail__figure">
+          <img :src="fallback" :alt="`Ilustrasi ${product.name}`" class="detail__img" />
+          <figcaption class="detail__figure-caption">Foto ilustrasi, akan diganti foto asli</figcaption>
+        </figure>
         <div v-else class="detail__placeholder" aria-hidden="true">
           <ImageIcon :size="56" />
           <p>Foto produk menyusul</p>
@@ -63,12 +91,25 @@ const category = computed(() => (product.value ? store.categoryOf(product.value)
         <p v-if="product.description" class="detail__desc">{{ product.description }}</p>
 
         <p class="detail__disclaimer">
-          *Harga sewaktu-waktu dapat berubah — konfirmasi sebelum pemesanan.
+          *Harga sewaktu-waktu dapat berubah, konfirmasi sebelum pemesanan.
         </p>
 
         <WaButton variant="inline" :product-name="product.name" />
       </div>
-    </div>
+    </article>
+
+    <section v-if="related.length > 0" class="detail__related" aria-label="Produk serupa">
+      <FittingLine label="Produk Serupa" heading />
+      <div class="detail__related-grid">
+        <ProductCard
+          v-for="p in related"
+          :key="p.id"
+          :product="p"
+          :subcategory-name="subcategory?.slug"
+          :fallback-src="fallback"
+        />
+      </div>
+    </section>
   </div>
 </template>
 
@@ -79,19 +120,38 @@ const category = computed(() => (product.value ? store.categoryOf(product.value)
   padding: 2.5rem 1.25rem 0;
 }
 
-.detail__back {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  color: var(--text-secondary);
-  text-decoration: none;
-  font-size: 0.9375rem;
-  font-weight: 500;
+.detail__breadcrumb {
   margin-bottom: 1.5rem;
-  transition: color 0.2s ease;
 }
 
-.detail__back:hover {
+.detail__breadcrumb ol {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
+.detail__breadcrumb li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.detail__breadcrumb li + li::before {
+  content: '/';
+  color: var(--text-muted);
+}
+
+.detail__breadcrumb a {
+  color: var(--text-secondary);
+  text-decoration: none;
+}
+
+.detail__breadcrumb a:hover {
   color: var(--accent-primary);
 }
 
@@ -126,6 +186,22 @@ const category = computed(() => (product.value ? store.categoryOf(product.value)
   aspect-ratio: 4 / 3;
   object-fit: cover;
   display: block;
+}
+
+.detail__figure {
+  margin: 0;
+  position: relative;
+}
+
+.detail__figure-caption {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 1rem 1.25rem;
+  background: linear-gradient(to top, rgba(13, 18, 24, 0.68), transparent);
+  color: rgba(255, 255, 255, 0.85);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
 }
 
 .detail__placeholder {
@@ -224,5 +300,17 @@ const category = computed(() => (product.value ? store.categoryOf(product.value)
   padding: 0.85rem 1.6rem;
   font-size: 0.9375rem;
   align-self: flex-start;
+}
+
+.detail__related {
+  margin-top: 3.5rem;
+  padding-bottom: 3rem;
+}
+
+.detail__related-grid {
+  margin-top: 1.25rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1.25rem;
 }
 </style>

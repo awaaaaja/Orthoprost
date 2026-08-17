@@ -59,6 +59,7 @@ body {
   text-transform: uppercase;
   color: var(--accent-primary);
   white-space: nowrap;
+  margin: 0;
 }
 
 /* == Tombol WhatsApp == */

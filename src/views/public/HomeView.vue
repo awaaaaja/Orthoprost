@@ -67,6 +67,7 @@ const reasons = [
             class="home__hero-photo"
             width="1200"
             height="1500"
+            fetchpriority="high"
           />
           <figcaption class="home__hero-caption">
             <span class="home__hero-caption-label">FITTING LINE / PRODUK CUSTOM</span>
@@ -133,6 +134,10 @@ const reasons = [
           <p class="home__why-text">{{ r.text }}</p>
         </GlassPanel>
       </div>
+      <p class="home__why-more">
+        Ingin tahu lebih jauh tentang layanan kami? Baca profil lengkap di halaman
+        <RouterLink to="/tentang" class="home__why-link">tentang kami</RouterLink>.
+      </p>
     </section>
   </div>
 </template>
@@ -443,6 +448,22 @@ const reasons = [
   .home__why-grid {
     grid-template-columns: repeat(3, 1fr);
   }
+}
+
+.home__why-more {
+  margin: 1.25rem 0 0;
+  color: var(--text-secondary);
+  font-size: 0.9375rem;
+}
+
+.home__why-link {
+  color: var(--accent-primary);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.home__why-link:hover {
+  color: var(--accent-primary-hover);
 }
 
 .home__why-card {

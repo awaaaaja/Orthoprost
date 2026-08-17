@@ -3,6 +3,7 @@ import { computed, onMounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { SearchX, Search } from 'lucide-vue-next'
 import { useCatalogStore } from '../../stores/catalog.store'
+import { categoryPhoto } from '../../lib/homePhotos'
 import ProductCard from '../../components/catalog/ProductCard.vue'
 import FittingLine from '../../components/ui/FittingLine.vue'
 
@@ -37,7 +38,14 @@ const groups = computed(() => {
     ? store.subcategoriesOf(activeCat.value.id)
     : store.subcategories
   return subs
-    .map((s) => ({ sub: s, products: filteredProducts.value.filter((p) => p.subcategory_id === s.id) }))
+    .map((s) => {
+      const cat = store.categories.find((c) => c.id === s.category_id)
+      return {
+        sub: s,
+        products: filteredProducts.value.filter((p) => p.subcategory_id === s.id),
+        fallback: categoryPhoto(cat?.slug),
+      }
+    })
     .filter((g) => g.products.length > 0)
 })
 
@@ -90,13 +98,14 @@ function selectCategory(slug: string | null) {
 
     <template v-else-if="groups.length > 0">
       <section v-for="g in groups" :key="g.sub.id" class="catalog__group">
-        <FittingLine :label="g.sub.name" />
+        <FittingLine :label="g.sub.name" heading />
         <div class="catalog__grid">
           <ProductCard
             v-for="p in g.products"
             :key="p.id"
             :product="p"
             :subcategory-name="g.sub.slug"
+            :fallback-src="g.fallback"
           />
         </div>
       </section>

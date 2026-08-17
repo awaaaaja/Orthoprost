@@ -10,6 +10,34 @@ const u = (id: string, w: number) =>
   `https://images.unsplash.com/${id}?q=80&w=${w}&auto=format&fit=crop`
 
 // ponytail: placeholder via Unsplash API keys, ganti dengan foto asli lewat panel admin
+export const ABOUT_PHOTO: PlaceholderPhoto = {
+  src: u('photo-1706777163227-0f0eade9e932', 1100),
+  alt: 'Teknisi ortotik menyesuaikan brace kaki kustom untuk pasien',
+  caption: 'Pengerjaan custom di workshop',
+  credit: { name: 'Tom Claes', url: 'https://unsplash.com/@tomspentys' },
+  span: '5',
+}
+
+export const CONTACT_PHOTO: PlaceholderPhoto = {
+  src: u('photo-1649751361457-01d3a696c7e6', 1100),
+  alt: 'Dokter memeriksa kaki pasien saat sesi konsultasi',
+  caption: 'Konsultasi dan evaluasi',
+  credit: { name: 'yury kirillov', url: 'https://unsplash.com/@relievemassage' },
+  span: '5',
+}
+
+// foto placeholder per kategori katalog, dipakai saat produk belum punya foto asli
+export const CATEGORY_PHOTOS: Record<string, string> = {
+  'upper-extremity-orthosis': u('photo-1541976844346-f18aeac57b06', 900),
+  'lower-extremity-orthosis': u('photo-1706777248191-3e6bec8d2123', 900),
+  'orthosis-spinal': u('photo-1649751361457-01d3a696c7e6', 900),
+  prosthesis: u('photo-1581090465357-c8a1f71f0407', 900),
+  'mobility-aids': u('photo-1760333334115-e75194471dd7', 900),
+}
+
+export function categoryPhoto(categorySlug: string | undefined): string | undefined {
+  return categorySlug ? CATEGORY_PHOTOS[categorySlug] : undefined
+}
 export const HERO_PHOTO: PlaceholderPhoto = {
   src: u('photo-1706777248191-3e6bec8d2123', 1200),
   alt: 'Anak menggunakan orthosis kaki yang dicetak custom sesuai ukuran tubuhnya',

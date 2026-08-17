@@ -1,42 +1,54 @@
 <script setup lang="ts">
-import { ImageIcon } from 'lucide-vue-next'
 import type { Database } from '../../types/database.types'
 import { formatRupiah } from '../../lib/format'
 
 type Product = Database['public']['Tables']['products']['Row']
 
-defineProps<{
-  product: Product
-  subcategoryName?: string
-}>()
+withDefaults(
+  defineProps<{
+    product: Product
+    subcategoryName?: string
+    fallbackSrc?: string
+  }>(),
+  { subcategoryName: undefined, fallbackSrc: undefined },
+)
 </script>
 
 <template>
-  <RouterLink
-    :to="`/produk/${product.id}`"
-    class="product-card"
-    :aria-label="`Lihat detail ${product.name}`"
-  >
-    <div class="product-card__media">
-      <img
-        v-if="product.image_url"
-        :src="product.image_url"
-        :alt="product.name"
-        loading="lazy"
-        class="product-card__img"
-      />
-      <div v-else class="product-card__placeholder" aria-hidden="true">
-        <ImageIcon :size="36" />
+  <article class="product-card">
+    <RouterLink
+      :to="`/produk/${product.id}`"
+      class="product-card__link"
+      :aria-label="`Lihat detail ${product.name}`"
+    >
+      <div class="product-card__media">
+        <img
+          v-if="product.image_url"
+          :src="product.image_url"
+          :alt="product.name"
+          loading="lazy"
+          class="product-card__img"
+        />
+        <img
+          v-else-if="fallbackSrc"
+          :src="fallbackSrc"
+          :alt="`Ilustrasi ${product.name}`"
+          loading="lazy"
+          class="product-card__img"
+        />
+        <div v-else class="product-card__placeholder" aria-hidden="true">
+          <span class="product-card__placeholder-text">Foto menyusul</span>
+        </div>
       </div>
-    </div>
 
-    <div class="product-card__body">
-      <span v-if="subcategoryName" class="product-card__badge">{{ subcategoryName }}</span>
-      <h3 class="product-card__name">{{ product.name }}</h3>
-      <p v-if="product.material" class="product-card__material">{{ product.material }}</p>
-      <p class="product-card__price">{{ formatRupiah(product.price, product.price_note) }}</p>
-    </div>
-  </RouterLink>
+      <div class="product-card__body">
+        <span v-if="subcategoryName" class="product-card__badge">{{ subcategoryName }}</span>
+        <h3 class="product-card__name">{{ product.name }}</h3>
+        <p v-if="product.material" class="product-card__material">{{ product.material }}</p>
+        <p class="product-card__price">{{ formatRupiah(product.price, product.price_note) }}</p>
+      </div>
+    </RouterLink>
+  </article>
 </template>
 
 <style scoped>
@@ -55,6 +67,14 @@ defineProps<{
   color: inherit;
   overflow: hidden;
   transition: background 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+}
+
+.product-card__link {
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  color: inherit;
+  height: 100%;
 }
 
 .product-card:hover {
@@ -87,6 +107,13 @@ defineProps<{
   justify-content: center;
   color: var(--text-muted);
   background: var(--glass-fill);
+}
+
+.product-card__placeholder-text {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
 
 .product-card__body {
