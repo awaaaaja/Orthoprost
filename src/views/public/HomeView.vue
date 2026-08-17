@@ -183,7 +183,8 @@ const reasons = [
   display: flex;
   align-items: center;
   min-height: min(640px, 92vh);
-  padding: 4rem 0 5rem;
+  padding: 7rem 0 5rem;
+  margin-top: -5rem;
   overflow: hidden;
 }
 
@@ -266,8 +267,8 @@ const reasons = [
   right: 50%;
   margin-left: -50vw;
   margin-right: -50vw;
-  height: 10rem;
-  background: linear-gradient(to bottom, rgba(243, 245, 247, 0) 0%, rgba(243, 245, 247, 0.92) 60%, #f3f5f7 100%);
+  height: 12rem;
+  background: linear-gradient(to bottom, rgba(243, 245, 247, 0) 0%, rgba(243, 245, 247, 0.9) 55%, #f3f5f7 100%);
   pointer-events: none;
 }
 
